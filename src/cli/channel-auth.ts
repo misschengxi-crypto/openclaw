@@ -114,7 +114,16 @@ async function resolveChannelPluginForMode(
   if (!channelId) {
     throw new Error(`Unsupported channel: ${channelInput}`);
   }
-  const plugin = resolved.plugin;
+  // Install/setup resolution can transiently hand back a setup-surface plugin (same id,
+  // missing auth hooks) right after writing config. Only then do we retry resolving the
+  // full channel plugin from the active registry/bundled set.
+  let plugin = resolved.plugin;
+  if (plugin && !supportsChannelAuthMode(plugin, mode) && resolved.configChanged) {
+    plugin = getChannelPlugin(channelId) ?? plugin;
+  }
+  if (!plugin) {
+    plugin = getChannelPlugin(channelId);
+  }
   if (!plugin || !supportsChannelAuthMode(plugin, mode)) {
     throw new Error(`Channel ${channelId} does not support ${mode}`);
   }

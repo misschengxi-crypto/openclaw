@@ -1,0 +1,11 @@
+{
+  "id": "pufferfish",
+  "name": "QQvu (Pufferfish IM)",
+  "description": "Pufferfish / QQvu IM channel for OpenClaw (bundled extension).",
+  "channels": ["pufferfish"],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  }
+}

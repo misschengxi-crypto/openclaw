@@ -1,0 +1,57 @@
+{
+  "name": "@openclaw/pufferfish",
+  "version": "2026.4.20",
+  "description": "OpenClaw QQvu (Pufferfish IM) channel plugin",
+  "type": "module",
+  "dependencies": {
+    "ws": "^8.20.0",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@openclaw/plugin-sdk": "workspace:*",
+    "@types/ws": "^8.5.12",
+    "openclaw": "workspace:*"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.4.20"
+  },
+  "peerDependenciesMeta": {
+    "openclaw": {
+      "optional": true
+    }
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "channel": {
+      "id": "pufferfish",
+      "label": "QQvu",
+      "selectionLabel": "QQvu (Pufferfish IM)",
+      "docsPath": "/channels/pufferfish",
+      "docsLabel": "pufferfish",
+      "blurb": "Connect to QQvu / Pufferfish instant messaging with AI bot integration.",
+      "aliases": [
+        "pf",
+        "pufferfish-im"
+      ],
+      "order": 86,
+      "quickstartAllowFrom": false
+    },
+    "install": {
+      "npmSpec": "@openclaw/pufferfish",
+      "defaultChoice": "npm",
+      "minHostVersion": ">=2026.4.20"
+    },
+    "compat": {
+      "pluginApi": ">=2026.4.20"
+    },
+    "build": {
+      "openclawVersion": "2026.4.20"
+    },
+    "release": {
+      "publishToClawHub": true,
+      "publishToNpm": true
+    }
+  }
+}
